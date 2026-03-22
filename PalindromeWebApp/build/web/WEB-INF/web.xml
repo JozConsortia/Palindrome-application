@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+    <servlet>
+        <servlet-name>StartSessionServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.StartSessionServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>PalindromeServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.PalindromeServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>EndsessionServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.EndsessionServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StartSessionServlet</servlet-name>
+        <url-pattern>/StartSessionServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PalindromeServlet</servlet-name>
+        <url-pattern>/PalindromeServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>EndsessionServlet</servlet-name>
+        <url-pattern>/EndsessionServlet.do</url-pattern>
+    </servlet-mapping>
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+    <context-param>
+        <param-name>comp_name</param-name>
+        <param-value>Siri</param-value>
+    </context-param>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/file_not_found.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>za.ac.tut.model.bl.NumberException</exception-type>
+        <location>/number_not_valid.jsp</location>
+    </error-page>
+</web-app>
